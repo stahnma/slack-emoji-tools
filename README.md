@@ -52,7 +52,7 @@ A Slack Bot User OAuth Token with the `emoji:read` scope. This is stable and lon
 
 ### Browser cookie (for everything)
 
-Upload uses Slack's browser-based emoji endpoint, which requires a session cookie. This works on free-tier workspaces without admin API access.
+Every command can run on the `d` session cookie from a browser where you're logged in to Slack. Adding, aliasing and removing emoji need it: they use the same endpoints as Slack's own "Add emoji" dialog, which work on free-tier and other non-Enterprise workspaces without admin API access.
 
 1. Open your Slack workspace in a browser (e.g., `https://mycompany.slack.com`).
 2. Open DevTools (F12 or Cmd+Option+I on Mac).
@@ -232,7 +232,7 @@ slack-emoji-tools upload --workspace destination ./transfer/
 ## Notes
 
 - Session cookies expire periodically, and signing out of the browser session ends them. Renewed cookies are saved to the config file automatically. If you get auth errors, run `slack-emoji-tools init --update-cookie`.
-- Upload uses Slack's undocumented `emoji.add` endpoint (the same one the web UI uses). It works on free-tier workspaces.
+- `upload`, `add` and `alias` use Slack's undocumented `emoji.add` endpoint, and `remove` uses `emoji.remove` (the same ones the web UI uses). They work on free-tier workspaces.
 - Rate limits are handled automatically with exponential backoff (2s, 4s, 8s, ..., up to 60s).
 - Upload state is tracked per-workspace in `~/.config/slack-emoji-tools/state/{team}/`. Re-running upload is safe and idempotent.
 - Be respectful of rate limits. The default 1-second delay between uploads is a reasonable starting point.
