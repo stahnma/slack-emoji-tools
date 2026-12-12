@@ -57,7 +57,7 @@ func runGrab(cmd *cobra.Command, args []string) error {
 		outputDir = cfg.Defaults.OutputDir
 	}
 	if outputDir == "" {
-		configDir, err := os.UserConfigDir()
+		configDir, err := config.Dir()
 		if err != nil {
 			return fmt.Errorf("determining config directory: %w", err)
 		}
@@ -65,7 +65,7 @@ func runGrab(cmd *cobra.Command, args []string) error {
 		if team == "" {
 			team = "default"
 		}
-		outputDir = filepath.Join(configDir, "slack-emoji-tools", "emojis", team)
+		outputDir = filepath.Join(configDir, "emojis", team)
 	}
 
 	_, _ = fmt.Fprintf(cmd.OutOrStdout(), "Downloading emoji to %s\n", outputDir)

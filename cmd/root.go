@@ -8,6 +8,8 @@ import (
 
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
+
+	"github.com/stahnma/slack-emoji-tools/internal/config"
 )
 
 var (
@@ -83,11 +85,17 @@ func initConfig() {
 }
 
 // configDirs are the directories searched for config.yaml, in order: the
-// current directory, ~/.config/slack-emoji-tools, then the home directory.
+// current directory, ~/.config/slack-emoji-tools (see config.Dir), the
+// directory earlier versions of init wrote to if that is somewhere else (on
+// macOS, ~/Library/Application Support/slack-emoji-tools), then the home
+// directory.
 func configDirs() []string {
 	dirs := []string{"."}
-	if xdg, err := os.UserConfigDir(); err == nil {
-		dirs = append(dirs, filepath.Join(xdg, "slack-emoji-tools"))
+	if dir, err := config.Dir(); err == nil {
+		dirs = append(dirs, dir)
+	}
+	if legacy := config.LegacyDir(); legacy != "" {
+		dirs = append(dirs, legacy)
 	}
 	if home, err := os.UserHomeDir(); err == nil {
 		dirs = append(dirs, home)

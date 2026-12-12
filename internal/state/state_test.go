@@ -106,13 +106,65 @@ func TestLoadConflictsCreatesDirectory(t *testing.T) {
 }
 
 func TestStateDir(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	t.Setenv("XDG_CONFIG_HOME", "")
 	dir, err := StateDir("T12345")
 	if err != nil {
 		t.Fatalf("StateDir: %v", err)
 	}
-	cfg, _ := os.UserConfigDir()
-	expected := filepath.Join(cfg, "slack-emoji-tools", "state", "T12345")
+	expected := filepath.Join(home, ".config", "slack-emoji-tools", "state", "T12345")
 	if dir != expected {
 		t.Errorf("StateDir = %q, want %q", dir, expected)
+	}
+}
+
+func TestStateDirIn_MovesLegacyState(t *testing.T) {
+	dir, legacy := t.TempDir(), t.TempDir()
+	old := filepath.Join(legacy, "state", "T1")
+	s, err := Load(old)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.RecordSuccess("party.gif", "party")
+	if err := s.Save(); err != nil {
+		t.Fatal(err)
+	}
+
+	got := stateDirIn(dir, legacy, "T1")
+	if want := filepath.Join(dir, "state", "T1"); got != want {
+		t.Fatalf("stateDirIn = %q, want %q", got, want)
+	}
+	moved, err := Load(got)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !moved.IsUploaded("party.gif") {
+		t.Error("upload progress was not carried over")
+	}
+	if _, err := os.Stat(old); !os.IsNotExist(err) {
+		t.Errorf("legacy state dir still exists: %v", err)
+	}
+}
+
+func TestStateDirIn_PrefersExistingNewState(t *testing.T) {
+	dir, legacy := t.TempDir(), t.TempDir()
+	for _, d := range []string{filepath.Join(dir, "state", "T1"), filepath.Join(legacy, "state", "T1")} {
+		if err := os.MkdirAll(d, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if got, want := stateDirIn(dir, legacy, "T1"), filepath.Join(dir, "state", "T1"); got != want {
+		t.Errorf("stateDirIn = %q, want %q", got, want)
+	}
+	if _, err := os.Stat(filepath.Join(legacy, "state", "T1")); err != nil {
+		t.Errorf("legacy dir should be left alone: %v", err)
+	}
+}
+
+func TestStateDirIn_NoLegacy(t *testing.T) {
+	dir := t.TempDir()
+	if got, want := stateDirIn(dir, "", "T1"), filepath.Join(dir, "state", "T1"); got != want {
+		t.Errorf("stateDirIn = %q, want %q", got, want)
 	}
 }
