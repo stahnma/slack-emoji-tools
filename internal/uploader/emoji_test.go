@@ -93,3 +93,37 @@ func TestExplain(t *testing.T) {
 		t.Errorf("got %q", got)
 	}
 }
+
+func TestSessionGetEmoji(t *testing.T) {
+	f := &fakeSlack{token: "xoxc-1"}
+	f.api = func(_ string, r *http.Request) any {
+		if r.URL.Path != "/api/emoji.list" {
+			t.Errorf("path = %s", r.URL.Path)
+		}
+		return map[string]any{"ok": true, "emoji": map[string]string{
+			"wave2": "https://emoji.slack-edge.com/T1/wave2/abc.png",
+			"yes":   "alias:+1",
+		}}
+	}
+	srv := f.server(t)
+	defer srv.Close()
+
+	em, err := newTestSession(srv.URL).GetEmoji()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(em) != 2 || em["yes"] != "alias:+1" {
+		t.Errorf("emoji = %v", em)
+	}
+}
+
+func TestSessionGetEmoji_Error(t *testing.T) {
+	f := &fakeSlack{token: "xoxc-1"}
+	f.api = func(string, *http.Request) any { return map[string]any{"ok": false, "error": "invalid_auth"} }
+	srv := f.server(t)
+	defer srv.Close()
+
+	if _, err := newTestSession(srv.URL).GetEmoji(); err == nil || !strings.Contains(err.Error(), "invalid_auth") {
+		t.Errorf("err = %v", err)
+	}
+}

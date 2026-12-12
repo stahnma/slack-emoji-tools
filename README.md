@@ -39,18 +39,18 @@ slack-emoji-tools upload ./my-emoji/
 
 ## Getting Credentials
 
-`slack-emoji-tools` uses two types of credentials depending on the operation:
+`slack-emoji-tools` uses two types of credentials. The browser cookie is enough for everything; a bot token is an optional, longer-lived way to read emoji.
 
-### Bot token (for `grab` and `list`)
+### Bot token (optional, for `grab` and `list`)
 
-A Slack Bot User OAuth Token with the `emoji:read` scope. This is stable and long-lived.
+A Slack Bot User OAuth Token with the `emoji:read` scope. This is stable and long-lived. Without one, `grab`, `list` and upload's duplicate check use the browser cookie instead.
 
 1. Go to your [Slack App settings](https://api.slack.com/apps) and create an app (or use an existing one).
 2. Under **OAuth & Permissions**, add the `emoji:read` scope.
 3. Install the app to your workspace.
 4. Copy the **Bot User OAuth Token** (starts with `xoxb-`).
 
-### Browser cookie (for `upload`, `resolve`, `add`, `alias`, `remove` and `whoami`)
+### Browser cookie (for everything)
 
 Upload uses Slack's browser-based emoji endpoint, which requires a session cookie. This works on free-tier workspaces without admin API access.
 

@@ -166,7 +166,7 @@ func promptWorkspace(reader *bufio.Reader, existing configData) (workspaceData, 
 
 	fmt.Println()
 	fmt.Println("── Grab/List credentials (optional) ──")
-	fmt.Println("These use a Slack Bot Token with emoji:read scope.")
+	fmt.Println("These use a Slack Bot Token with emoji:read scope. Skip it to use the browser cookie instead.")
 	fmt.Println("Need help? See docs/slack-bot-token.md or https://api.slack.com/apps")
 	botToken := prompt(reader, "Bot token (xoxb-...): ")
 	botToken = strings.TrimSpace(botToken)

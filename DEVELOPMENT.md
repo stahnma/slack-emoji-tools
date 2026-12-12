@@ -62,7 +62,7 @@ slack-emoji-tools/
 
 | Operation | Endpoint | Used By |
 |-----------|----------|---------|
-| List emoji | `emoji.list` (official SDK) | grab, list, dedup |
+| List emoji | `emoji.list` (official SDK with a bot token, else the session) | grab, list, dedup |
 | Download emoji | HTTP GET on emoji URL | grab, dedup |
 | Upload emoji | `{team}.slack.com/api/emoji.add` (undocumented) | upload, resolve, add |
 | Alias emoji | `{team}.slack.com/api/emoji.add` with `mode=alias` | alias |
@@ -72,7 +72,7 @@ slack-emoji-tools/
 
 ## Authentication
 
-- **Read operations** (grab, list): Bot token (`xoxb-*`) with `emoji:read` scope.
+- **Read operations** (grab, list): Bot token (`xoxb-*`) with `emoji:read` scope if configured, otherwise the browser cookie.
 - **Write operations** (upload, resolve, add, alias, remove) and **whoami**: Browser cookie (`xoxd-*`) + team subdomain. The `xoxc-*` session token is derived automatically. When Slack sends a newer `d` cookie (`Set-Cookie`), the session switches to it and `cmd/session.go` writes it back to the config file it came from.
 
 ## Config File Search Order

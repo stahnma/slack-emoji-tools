@@ -4,9 +4,10 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/slack-go/slack"
 	"github.com/spf13/viper"
-
 	"github.com/stahnma/slack-emoji-tools/internal/config"
+	"github.com/stahnma/slack-emoji-tools/internal/grabber"
 	"github.com/stahnma/slack-emoji-tools/internal/uploader"
 )
 
@@ -20,6 +21,18 @@ func workspaceSession() (*uploader.Session, error) {
 	ws, err := cfg.ResolveWorkspace(workspace)
 	if err != nil {
 		return nil, err
+	}
+	return cookieSession(cfg, ws)
+}
+
+// emojiLister lists emoji with the bot token when there is one, else with
+// the browser session, so a cookie alone is enough for list and grab.
+func emojiLister(cfg config.Config, ws config.WorkspaceConfig) (grabber.SlackClient, error) {
+	if ws.BotToken != "" {
+		return slack.New(ws.BotToken), nil
+	}
+	if ws.Cookie == "" {
+		return nil, fmt.Errorf("a bot_token or a browser cookie (with team) is required")
 	}
 	return cookieSession(cfg, ws)
 }

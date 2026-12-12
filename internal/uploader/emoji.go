@@ -2,6 +2,7 @@ package uploader
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
 	"regexp"
 	"strings"
@@ -61,6 +62,26 @@ func (s *Session) Alias(name, target string) (*Response, error) {
 // may: usually its own emoji, or any if it's an admin.
 func (s *Session) Remove(name string) (*Response, error) {
 	return s.Call("emoji.remove", map[string]string{"name": name}, nil)
+}
+
+// GetEmoji lists the workspace's custom emoji, name to image URL (or
+// "alias:target"), like the bot-token emoji.list. It satisfies
+// grabber.SlackClient, so grab and list can work with only a cookie.
+func (s *Session) GetEmoji() (map[string]string, error) {
+	res, err := s.Call("emoji.list", nil, nil)
+	if err != nil {
+		return nil, err
+	}
+	if !res.OK {
+		return nil, fmt.Errorf("emoji.list: %s", res.Error)
+	}
+	var body struct {
+		Emoji map[string]string `json:"emoji"`
+	}
+	if err := json.Unmarshal(res.Body, &body); err != nil {
+		return nil, fmt.Errorf("parse emoji.list: %w", err)
+	}
+	return body.Emoji, nil
 }
 
 // Explain turns a Slack emoji error into a sentence.
