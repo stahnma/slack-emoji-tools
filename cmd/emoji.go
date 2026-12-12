@@ -16,28 +16,47 @@ import (
 var flagRemoveYes bool
 
 var addCmd = &cobra.Command{
-	Use:   "add <name> <image>",
-	Short: "Add one custom emoji from an image file",
-	Long: "Add one custom emoji from a PNG, GIF or JPEG file. Images over 128KB are\n" +
-		"resized by Slack, which can fail for large animations.",
+	Use:     "add <name> <image>",
+	Short:   "Add one custom emoji from an image file",
+	GroupID: groupEmoji,
+	Long: `Add one custom emoji from a PNG, GIF or JPEG file. The name may have
+colons (:wave:) and must be lowercase letters, numbers, - and _.
+Images over 128KB are resized by Slack, which can fail for large animations.
+
+Needs the browser cookie.`,
+	Example: `  slack-emoji-tools add partyparrot ./parrot.gif
+  slack-emoji-tools add :shipit: shipit.png --workspace work`,
 	Args: cobra.ExactArgs(2),
 	RunE: runAdd,
 }
 
 var aliasCmd = &cobra.Command{
-	Use:   "alias <name> <target>",
-	Short: "Add :name: as another name for an existing emoji",
-	Long:  "Add :name: as another name for :target:, which may be a custom or a standard emoji.",
-	Args:  cobra.ExactArgs(2),
-	RunE:  runAlias,
+	Use:     "alias <name> <target>",
+	Short:   "Add :name: as another name for an existing emoji",
+	GroupID: groupEmoji,
+	Long: `Add :name: as another name for :target:, which may be a custom or a
+standard emoji. Remove an alias with "remove <name>".
+
+Needs the browser cookie.`,
+	Example: `  slack-emoji-tools alias yes +1
+  slack-emoji-tools alias parrot partyparrot`,
+	Args: cobra.ExactArgs(2),
+	RunE: runAlias,
 }
 
 var removeCmd = &cobra.Command{
 	Use:     "remove <name>...",
 	Aliases: []string{"rm"},
 	Short:   "Remove custom emoji or aliases",
-	Long: "Remove custom emoji or aliases. This can't be undone. Slack decides what\n" +
-		"the account may remove: usually its own emoji, or any if it's an admin.",
+	GroupID: groupEmoji,
+	Long: `Remove custom emoji or aliases. This can't be undone. It asks first unless
+--yes is given, and won't run without --yes when it can't ask (no terminal).
+Slack decides what the account may remove: usually its own emoji, or any if
+it's an admin.
+
+Needs the browser cookie.`,
+	Example: `  slack-emoji-tools remove oldparrot
+  slack-emoji-tools rm --yes one two three`,
 	Args: cobra.MinimumNArgs(1),
 	RunE: runRemove,
 }

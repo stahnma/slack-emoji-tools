@@ -24,8 +24,21 @@ var (
 )
 
 var uploadCmd = &cobra.Command{
-	Use:           "upload <directory>",
-	Short:         "Upload emoji from a directory to Slack",
+	Use:     "upload <directory>",
+	Short:   "Upload emoji from a directory to Slack",
+	GroupID: groupBulk,
+	Long: `Upload every .png, .gif, .jpg and .jpeg under <directory>; the file name
+(without extension) becomes the emoji name. Progress is saved, so an
+interrupted run picks up where it stopped.
+
+When a name is taken, the existing emoji is compared with the file: the same
+image counts as uploaded; otherwise the conflict is recorded for "resolve",
+or with --auto-suffix the next free name (wave2, wave3, ...) is used.
+
+Needs the browser cookie.`,
+	Example: `  slack-emoji-tools upload --dry-run ./emoji/
+  slack-emoji-tools upload ./emoji/
+  slack-emoji-tools upload --auto-suffix --delay 2s ./emoji/`,
 	Args:          cobra.ExactArgs(1),
 	RunE:          runUpload,
 	SilenceUsage:  true,
@@ -33,9 +46,9 @@ var uploadCmd = &cobra.Command{
 }
 
 func init() {
-	uploadCmd.Flags().BoolVar(&flagAutoSuffix, "auto-suffix", false, "Automatically append numeric suffix on name conflicts")
-	uploadCmd.Flags().DurationVar(&flagDelay, "delay", 1*time.Second, "Delay between uploads")
-	uploadCmd.Flags().BoolVar(&flagDryRun, "dry-run", false, "Show what would be uploaded without uploading")
+	uploadCmd.Flags().BoolVar(&flagAutoSuffix, "auto-suffix", false, "on a name conflict, use the next free name (wave2, wave3, ...)")
+	uploadCmd.Flags().DurationVar(&flagDelay, "delay", 1*time.Second, "delay between uploads")
+	uploadCmd.Flags().BoolVar(&flagDryRun, "dry-run", false, "show what would be uploaded without uploading")
 	rootCmd.AddCommand(uploadCmd)
 }
 

@@ -12,9 +12,18 @@ import (
 )
 
 var listCmd = &cobra.Command{
-	Use:   "list",
-	Short: "List custom emoji in a Slack workspace",
-	RunE:  runList,
+	Use:     "list",
+	Short:   "List custom emoji in a Slack workspace",
+	GroupID: groupWorkspace,
+	Long: `List the workspace's custom emoji names. Aliases are left out unless
+--include-aliases is given; they're shown as "name → target".
+
+Uses the bot token if one is configured, otherwise the browser cookie.`,
+	Example: `  slack-emoji-tools list
+  slack-emoji-tools list --include-aliases --format csv > emoji.csv
+  slack-emoji-tools list --format json --workspace othercompany`,
+	Args: cobra.NoArgs,
+	RunE: runList,
 }
 
 func init() {

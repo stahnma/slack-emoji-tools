@@ -15,10 +15,16 @@ import (
 )
 
 var resolveCmd = &cobra.Command{
-	Use:   "resolve <directory>",
-	Short: "Interactively resolve emoji name conflicts",
-	Args:  cobra.ExactArgs(1),
-	RunE:  runResolve,
+	Use:     "resolve <directory>",
+	Short:   "Interactively resolve emoji name conflicts",
+	GroupID: groupBulk,
+	Long: `Go through the name conflicts an earlier "upload" of <directory> recorded,
+and upload each file under a new name you type (or skip it).
+
+Needs the browser cookie.`,
+	Example: `  slack-emoji-tools resolve ./emoji/`,
+	Args:    cobra.ExactArgs(1),
+	RunE:    runResolve,
 }
 
 func init() {

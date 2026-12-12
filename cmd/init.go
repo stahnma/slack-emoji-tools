@@ -16,9 +16,19 @@ import (
 var updateCookie bool
 
 var initCmd = &cobra.Command{
-	Use:   "init",
-	Short: "Interactive setup wizard to create or update the config file",
-	RunE:  runInit,
+	Use:     "init",
+	Short:   "Interactive setup wizard to create or update the config file",
+	GroupID: groupSetup,
+	Long: `Ask for a workspace's subdomain, bot token (optional) and browser cookie,
+and write them to the config file (~/.config/slack-emoji-tools/config.yaml,
+or --config). Run it again to add or update a workspace.
+
+--update-cookie only replaces the cookie, for when the old one has expired.
+See "slack-emoji-tools help credentials" for where to find each value.`,
+	Example: `  slack-emoji-tools init
+  slack-emoji-tools init --update-cookie --workspace mycompany`,
+	Args: cobra.NoArgs,
+	RunE: runInit,
 }
 
 func init() {

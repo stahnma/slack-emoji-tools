@@ -20,7 +20,17 @@ var version = "dev"
 
 var rootCmd = &cobra.Command{
 	Use:   "slack-emoji-tools",
-	Short: "Manage custom Slack emoji — grab, list, upload, and more",
+	Short: "Manage custom Slack emoji: add, alias, remove, list, download and bulk upload",
+	Long: `Manage a Slack workspace's custom emoji from the command line: add, alias
+and remove single emoji, list or download them all, and upload a directory
+of images. It works on free-tier and other non-Enterprise workspaces, using
+your browser's Slack session cookie the way Slack's own "Add emoji" does.
+
+Get started:
+  slack-emoji-tools init       set up a workspace
+  slack-emoji-tools whoami     check the cookie works
+
+See "slack-emoji-tools help credentials" and "slack-emoji-tools help config".`,
 	PersistentPreRun: func(cmd *cobra.Command, args []string) {
 		if verbose {
 			slog.SetDefault(slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelDebug})))
@@ -35,8 +45,10 @@ func Execute() error {
 }
 
 var versionCmd = &cobra.Command{
-	Use:   "version",
-	Short: "Print version",
+	Use:     "version",
+	Short:   "Print version",
+	GroupID: groupSetup,
+	Args:    cobra.NoArgs,
 	Run: func(cmd *cobra.Command, args []string) {
 		fmt.Println(version)
 	},

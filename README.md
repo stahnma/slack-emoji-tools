@@ -118,6 +118,8 @@ The environment variables are a fallback, not an override: when the config file 
 
 ## Commands
 
+`slack-emoji-tools help` lists the commands by group; `slack-emoji-tools help <command>` (or `<command> --help`) explains one, with examples. `help credentials` and `help config` cover setup.
+
 ### `grab` -- Download emoji
 
 Downloads all custom emoji from a workspace.
