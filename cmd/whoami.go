@@ -4,7 +4,6 @@ import (
 	"fmt"
 
 	"github.com/spf13/cobra"
-	"github.com/stahnma/slack-emoji-tools/internal/config"
 )
 
 var whoamiCmd = &cobra.Command{
@@ -20,15 +19,7 @@ func init() {
 }
 
 func runWhoami(cmd *cobra.Command, args []string) error {
-	cfg, err := config.Load()
-	if err != nil {
-		return fmt.Errorf("loading config: %w", err)
-	}
-	ws, err := cfg.ResolveWorkspace(workspace)
-	if err != nil {
-		return err
-	}
-	sess, err := cookieSession(cfg, ws)
+	sess, err := workspaceSession()
 	if err != nil {
 		return err
 	}

@@ -8,6 +8,7 @@ slack-emoji-tools/
 ├── cmd/
 │   ├── root.go                     # Root command, Viper config loading
 │   ├── init.go                     # Interactive setup wizard
+│   ├── emoji.go                    # add, alias, remove
 │   ├── grab.go                     # Download emoji from workspace
 │   ├── list.go                     # List emoji names
 │   ├── upload.go                   # Bulk upload with state tracking
@@ -25,6 +26,7 @@ slack-emoji-tools/
 │   ├── uploader/
 │   │   ├── client.go               # Bulk-upload client (emoji.add with backoff)
 │   │   ├── session.go              # Browser-session calls (cookie + xoxc token)
+│   │   ├── emoji.go                # Alias, remove, name/image checks, error text
 │   │   ├── client_test.go
 │   │   ├── dedup.go                # SHA256 duplicate detection
 │   │   └── dedup_test.go
@@ -62,14 +64,16 @@ slack-emoji-tools/
 |-----------|----------|---------|
 | List emoji | `emoji.list` (official SDK) | grab, list, dedup |
 | Download emoji | HTTP GET on emoji URL | grab, dedup |
-| Upload emoji | `{team}.slack.com/api/emoji.add` (undocumented) | upload, resolve |
+| Upload emoji | `{team}.slack.com/api/emoji.add` (undocumented) | upload, resolve, add |
+| Alias emoji | `{team}.slack.com/api/emoji.add` with `mode=alias` | alias |
+| Remove emoji | `{team}.slack.com/api/emoji.remove` (undocumented) | remove |
 | Derive token | Fetch `{team}.slack.com`, extract `xoxc-*` | upload, resolve, whoami |
 | Who am I | `{team}.slack.com/api/auth.test` (session) | whoami |
 
 ## Authentication
 
 - **Read operations** (grab, list): Bot token (`xoxb-*`) with `emoji:read` scope.
-- **Write operations** (upload, resolve) and **whoami**: Browser cookie (`xoxd-*`) + team subdomain. The `xoxc-*` session token is derived automatically. When Slack sends a newer `d` cookie (`Set-Cookie`), the session switches to it and `cmd/session.go` writes it back to the config file it came from.
+- **Write operations** (upload, resolve, add, alias, remove) and **whoami**: Browser cookie (`xoxd-*`) + team subdomain. The `xoxc-*` session token is derived automatically. When Slack sends a newer `d` cookie (`Set-Cookie`), the session switches to it and `cmd/session.go` writes it back to the config file it came from.
 
 ## Config File Search Order
 

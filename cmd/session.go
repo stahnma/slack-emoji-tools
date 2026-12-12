@@ -10,6 +10,20 @@ import (
 	"github.com/stahnma/slack-emoji-tools/internal/uploader"
 )
 
+// workspaceSession is the browser session for the workspace picked by
+// --workspace, default_workspace or the environment.
+func workspaceSession() (*uploader.Session, error) {
+	cfg, err := config.Load()
+	if err != nil {
+		return nil, fmt.Errorf("loading config: %w", err)
+	}
+	ws, err := cfg.ResolveWorkspace(workspace)
+	if err != nil {
+		return nil, err
+	}
+	return cookieSession(cfg, ws)
+}
+
 // cookieSession is the browser session for a workspace, for the commands that
 // need the `d` cookie rather than a bot token. When Slack renews the cookie,
 // the new one is written back to the config file it came from.

@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/stahnma/slack-emoji-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/stahnma/slack-emoji-tools/actions/workflows/ci.yml)
 
-A CLI for managing custom Slack emoji. Download, list, and bulk-upload emoji across workspaces -- including free-tier Slack plans.
+A CLI for managing custom Slack emoji. Download, list, add, alias, remove and bulk-upload emoji across workspaces -- including free-tier Slack plans.
 
 ## Install
 
@@ -50,7 +50,7 @@ A Slack Bot User OAuth Token with the `emoji:read` scope. This is stable and lon
 3. Install the app to your workspace.
 4. Copy the **Bot User OAuth Token** (starts with `xoxb-`).
 
-### Browser cookie (for `upload`, `resolve` and `whoami`)
+### Browser cookie (for `upload`, `resolve`, `add`, `alias`, `remove` and `whoami`)
 
 Upload uses Slack's browser-based emoji endpoint, which requires a session cookie. This works on free-tier workspaces without admin API access.
 
@@ -174,6 +174,22 @@ Interactively walk through name conflicts and choose new names.
 ```bash
 slack-emoji-tools resolve ./emoji/
 ```
+
+### `add`, `alias`, `remove` -- One emoji at a time
+
+```bash
+# Add one emoji from a PNG, GIF or JPEG
+slack-emoji-tools add partyparrot ./parrot.gif
+
+# Another name for an existing emoji (custom or standard)
+slack-emoji-tools alias yes +1
+
+# Remove emoji or aliases (asks first; --yes skips the question)
+slack-emoji-tools remove oldparrot
+slack-emoji-tools remove --yes one two three
+```
+
+Names may be given with or without colons. Images over 128KB are resized by Slack, which can fail for large animations. Removing can't be undone, and Slack decides what your account may remove: usually your own emoji, or any if you're an admin. Some workspaces limit who can add emoji at all.
 
 ### `whoami` -- Check the cookie
 
