@@ -241,7 +241,7 @@ func defaultConfigPath() (string, error) {
 	if cfgFile != "" {
 		return cfgFile, nil
 	}
-	configDir, err := appConfigDir()
+	configDir, err := config.Dir()
 	if err != nil {
 		return "", fmt.Errorf("determining config directory: %w", err)
 	}

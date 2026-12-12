@@ -37,8 +37,10 @@ var configTopic = &cobra.Command{
 	Use:   "config",
 	Short: "The config file, multiple workspaces and environment variables",
 	Long: `The config file is --config PATH, or else the first file named config.yaml
-in the current directory, ~/.config/slack-emoji-tools/, then your home
-directory. "slack-emoji-tools init" writes one; it looks like:
+in the current directory, ~/.config/slack-emoji-tools/ ($XDG_CONFIG_HOME
+if set), ~/Library/Application Support/slack-emoji-tools/ on macOS (where
+older versions wrote it), then your home directory. "slack-emoji-tools init"
+writes one to ~/.config/slack-emoji-tools/; it looks like:
 
   default_workspace: mycompany
   workspaces:

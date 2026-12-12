@@ -7,6 +7,8 @@ import (
 	"os"
 	"path/filepath"
 	"time"
+
+	"github.com/stahnma/slack-emoji-tools/internal/config"
 )
 
 const (
@@ -14,14 +16,40 @@ const (
 	conflictFile = "emoji-conflicts.json"
 )
 
-// StateDir returns the state directory for the given team under the user's
-// config directory: ~/.config/slack-emoji-tools/state/{team}
+// StateDir returns the state directory for the given team under the app's
+// config directory: ~/.config/slack-emoji-tools/state/{team} (see config.Dir).
+//
+// Earlier versions kept state under os.UserConfigDir, which on macOS is
+// ~/Library/Application Support. If the team's state is only there, it is
+// moved to the new place so upload progress carries over; if the move fails,
+// the old directory is used as is.
 func StateDir(team string) (string, error) {
-	cfg, err := os.UserConfigDir()
+	dir, err := config.Dir()
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(cfg, "slack-emoji-tools", "state", team), nil
+	return stateDirIn(dir, config.LegacyDir(), team), nil
+}
+
+func stateDirIn(dir, legacyDir, team string) string {
+	current := filepath.Join(dir, "state", team)
+	if legacyDir == "" {
+		return current
+	}
+	if _, err := os.Stat(current); !errors.Is(err, fs.ErrNotExist) {
+		return current
+	}
+	old := filepath.Join(legacyDir, "state", team)
+	if info, err := os.Stat(old); err != nil || !info.IsDir() {
+		return current
+	}
+	if err := os.MkdirAll(filepath.Dir(current), 0755); err != nil {
+		return old
+	}
+	if err := os.Rename(old, current); err != nil {
+		return old
+	}
+	return current
 }
 
 // StateEntry records a successful upload.

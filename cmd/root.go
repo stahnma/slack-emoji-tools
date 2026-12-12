@@ -8,6 +8,8 @@ import (
 
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
+
+	"github.com/stahnma/slack-emoji-tools/internal/config"
 )
 
 var (
@@ -83,39 +85,22 @@ func initConfig() {
 }
 
 // configDirs are the directories searched for config.yaml, in order: the
-// current directory, ~/.config/slack-emoji-tools (or under $XDG_CONFIG_HOME),
-// the OS config directory if that is somewhere else (on macOS,
-// ~/Library/Application Support/slack-emoji-tools, where earlier versions of
-// init wrote), then the home directory.
+// current directory, ~/.config/slack-emoji-tools (see config.Dir), the
+// directory earlier versions of init wrote to if that is somewhere else (on
+// macOS, ~/Library/Application Support/slack-emoji-tools), then the home
+// directory.
 func configDirs() []string {
 	dirs := []string{"."}
-	if dir, err := appConfigDir(); err == nil {
+	if dir, err := config.Dir(); err == nil {
 		dirs = append(dirs, dir)
 	}
-	if osDir, err := os.UserConfigDir(); err == nil {
-		if legacy := filepath.Join(osDir, "slack-emoji-tools"); len(dirs) < 2 || legacy != dirs[1] {
-			dirs = append(dirs, legacy)
-		}
+	if legacy := config.LegacyDir(); legacy != "" {
+		dirs = append(dirs, legacy)
 	}
 	if home, err := os.UserHomeDir(); err == nil {
 		dirs = append(dirs, home)
 	}
 	return dirs
-}
-
-// appConfigDir is $XDG_CONFIG_HOME/slack-emoji-tools, or
-// ~/.config/slack-emoji-tools when that is unset, on every OS. It is not
-// os.UserConfigDir, which on macOS is ~/Library/Application Support.
-func appConfigDir() (string, error) {
-	base := os.Getenv("XDG_CONFIG_HOME")
-	if !filepath.IsAbs(base) { // the XDG spec says to ignore relative paths
-		home, err := os.UserHomeDir()
-		if err != nil {
-			return "", err
-		}
-		base = filepath.Join(home, ".config")
-	}
-	return filepath.Join(base, "slack-emoji-tools"), nil
 }
 
 // findConfig is the first config.yaml in dirs, or "". Only that exact name

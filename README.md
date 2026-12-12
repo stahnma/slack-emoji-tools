@@ -114,7 +114,7 @@ The environment variables are a fallback, not an override: when the config file 
 
 ### Where the config file is found
 
-`--config PATH` if given; otherwise the first file named exactly `config.yaml` in the current directory, `~/.config/slack-emoji-tools/`, then your home directory. Other names such as `config.toml` are ignored.
+`--config PATH` if given; otherwise the first file named exactly `config.yaml` in the current directory, `~/.config/slack-emoji-tools/` (or `$XDG_CONFIG_HOME/slack-emoji-tools/` if set), `~/Library/Application Support/slack-emoji-tools/` on macOS (where older versions of `init` wrote it), then your home directory. Other names such as `config.toml` are ignored.
 
 ## Commands
 
@@ -248,7 +248,7 @@ slack-emoji-tools upload --workspace destination ./transfer/
 - Session cookies expire periodically, and signing out of the browser session ends them. Renewed cookies are saved to the config file automatically. If you get auth errors, run `slack-emoji-tools init --update-cookie`.
 - `upload`, `add` and `alias` use Slack's undocumented `emoji.add` endpoint, and `remove` uses `emoji.remove` (the same ones the web UI uses). They work on free-tier workspaces.
 - Rate limits are handled automatically with exponential backoff (2s, 4s, 8s, ..., up to 60s).
-- Upload state is tracked per-workspace in `~/.config/slack-emoji-tools/state/{team}/`. Re-running upload is safe and idempotent.
+- Upload state is tracked per-workspace in `~/.config/slack-emoji-tools/state/{team}/`. Re-running upload is safe and idempotent. On macOS, older versions kept this under `~/Library/Application Support/slack-emoji-tools/`; it is moved to the new place the first time you run `upload`, `status` or `resolve`.
 - Be respectful of rate limits. The default 1-second delay between uploads is a reasonable starting point.
 
 ## Development
