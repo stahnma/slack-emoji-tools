@@ -241,11 +241,11 @@ func defaultConfigPath() (string, error) {
 	if cfgFile != "" {
 		return cfgFile, nil
 	}
-	configDir, err := os.UserConfigDir()
+	configDir, err := appConfigDir()
 	if err != nil {
 		return "", fmt.Errorf("determining config directory: %w", err)
 	}
-	return filepath.Join(configDir, "slack-emoji-tools", "config.yaml"), nil
+	return filepath.Join(configDir, "config.yaml"), nil
 }
 
 func loadExistingConfig(path string) configData {
