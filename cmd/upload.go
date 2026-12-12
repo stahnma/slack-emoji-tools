@@ -59,6 +59,12 @@ func runUpload(cmd *cobra.Command, args []string) error {
 	if err != nil {
 		return err
 	}
+	delay, autoSuffix, err := uploadSettings(
+		cmd.Flags().Changed("delay"), flagDelay,
+		cmd.Flags().Changed("auto-suffix"), flagAutoSuffix, cfg.Defaults)
+	if err != nil {
+		return err
+	}
 	sess, err := cookieSession(cfg, ws)
 	if err != nil {
 		return err
@@ -98,7 +104,7 @@ func runUpload(cmd *cobra.Command, args []string) error {
 	}
 	fmt.Println("ok")
 
-	client := uploader.NewSessionClient(sess, flagDelay)
+	client := uploader.NewSessionClient(sess, delay)
 
 	// Dedup support: on the first name conflict, fetch the emoji list (with the
 	// bot token if there is one, else the session) to compare images.
@@ -194,7 +200,7 @@ func runUpload(cmd *cobra.Command, args []string) error {
 				}
 				fmt.Printf("conflict (%s)\n", candidateName)
 				isConflict = true
-				if !flagAutoSuffix {
+				if !autoSuffix {
 					break
 				}
 				continue
@@ -226,4 +232,22 @@ func runUpload(cmd *cobra.Command, args []string) error {
 
 	fmt.Printf("\nDone: %d uploaded, %d duplicates, %d skipped, %d conflicts\n", uploaded, duplicates, skipped, conflicted)
 	return nil
+}
+
+// uploadSettings is the delay and auto-suffix for an upload: a flag given on
+// the command line wins, then the config file's defaults, then the flag's
+// default.
+func uploadSettings(delayChanged bool, flagDelay time.Duration, autoChanged, flagAuto bool, d config.Defaults) (time.Duration, bool, error) {
+	delay, auto := flagDelay, flagAuto
+	if !delayChanged && d.UploadDelay != "" {
+		parsed, err := time.ParseDuration(d.UploadDelay)
+		if err != nil {
+			return 0, false, fmt.Errorf("defaults.upload_delay in the config file: %w", err)
+		}
+		delay = parsed
+	}
+	if !autoChanged && d.AutoSuffix {
+		auto = true
+	}
+	return delay, auto, nil
 }

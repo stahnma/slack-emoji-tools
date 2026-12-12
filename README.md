@@ -88,6 +88,8 @@ defaults:
   upload_delay: 1s
 ```
 
+`defaults` apply to every workspace: `output_dir` for `grab`, `upload_delay` and `auto_suffix` for `upload`. A flag given on the command line (`--output`, `--delay`, `--auto-suffix`) wins over them.
+
 Multiple workspaces are supported. Switch between them with `--workspace`:
 
 ```bash
