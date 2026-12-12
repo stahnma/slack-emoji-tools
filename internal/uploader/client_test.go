@@ -30,7 +30,7 @@ func TestUploadEmoji_Success(t *testing.T) {
 	defer server.Close()
 
 	c := NewClient("xoxc-test", "testcookie", "testteam", 0)
-	c.baseURL = server.URL
+	c.Session.BaseURL = server.URL
 
 	result, err := c.UploadEmoji("partyparrot", []byte("fake-image"), "partyparrot.gif")
 	if err != nil {
@@ -51,7 +51,7 @@ func TestUploadEmoji_NameTaken(t *testing.T) {
 	defer server.Close()
 
 	c := NewClient("xoxc-test", "testcookie", "testteam", 0)
-	c.baseURL = server.URL
+	c.Session.BaseURL = server.URL
 
 	result, err := c.UploadEmoji("partyparrot", []byte("fake-image"), "partyparrot.gif")
 	if err != nil {
@@ -82,7 +82,7 @@ func TestUploadEmoji_RateLimit(t *testing.T) {
 	defer server.Close()
 
 	c := NewClient("xoxc-test", "testcookie", "testteam", 0)
-	c.baseURL = server.URL
+	c.Session.BaseURL = server.URL
 	c.baseBackoff = 10 * time.Millisecond
 
 	result, err := c.UploadEmoji("partyparrot", []byte("fake-image"), "partyparrot.gif")

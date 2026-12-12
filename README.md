@@ -50,7 +50,7 @@ A Slack Bot User OAuth Token with the `emoji:read` scope. This is stable and lon
 3. Install the app to your workspace.
 4. Copy the **Bot User OAuth Token** (starts with `xoxb-`).
 
-### Browser cookie (for `upload` and `resolve`)
+### Browser cookie (for `upload`, `resolve` and `whoami`)
 
 Upload uses Slack's browser-based emoji endpoint, which requires a session cookie. This works on free-tier workspaces without admin API access.
 
@@ -60,6 +60,8 @@ Upload uses Slack's browser-based emoji endpoint, which requires a session cooki
 4. Under **Cookies**, find the cookie named `d` and copy its value (starts with `xoxd-`).
 
 The API token (`xoxc-*`) is derived automatically from the cookie -- you don't need to extract it yourself.
+
+Check it with `slack-emoji-tools whoami`.
 
 > **Note:** Session cookies expire every 1-2 weeks. When you get authentication errors, refresh with:
 > ```bash
@@ -169,6 +171,15 @@ Interactively walk through name conflicts and choose new names.
 
 ```bash
 slack-emoji-tools resolve ./emoji/
+```
+
+### `whoami` -- Check the cookie
+
+Shows which account and workspace the browser cookie is logged in as. Use it to check a cookie before a long upload, or to see whether it has expired. `check` is an alias.
+
+```bash
+slack-emoji-tools whoami
+slack-emoji-tools whoami --workspace othercompany
 ```
 
 ### `init` -- Setup wizard

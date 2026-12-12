@@ -12,7 +12,9 @@ slack-emoji-tools/
 │   ├── list.go                     # List emoji names
 │   ├── upload.go                   # Bulk upload with state tracking
 │   ├── status.go                   # Show upload progress
-│   └── resolve.go                  # Interactive conflict resolution
+│   ├── resolve.go                  # Interactive conflict resolution
+│   ├── session.go                  # Shared helpers for cookie-session commands
+│   └── whoami.go                   # Show who the cookie is logged in as
 ├── internal/
 │   ├── config/
 │   │   └── config.go               # Viper integration, typed config struct
@@ -20,7 +22,8 @@ slack-emoji-tools/
 │   │   ├── grabber.go              # Download logic, SlackClient interface
 │   │   └── grabber_test.go
 │   ├── uploader/
-│   │   ├── client.go               # HTTP client for emoji.add endpoint
+│   │   ├── client.go               # Bulk-upload client (emoji.add with backoff)
+│   │   ├── session.go              # Browser-session calls (cookie + xoxc token)
 │   │   ├── client_test.go
 │   │   ├── dedup.go                # SHA256 duplicate detection
 │   │   └── dedup_test.go
@@ -42,7 +45,7 @@ slack-emoji-tools/
 - **cmd/** -- Cobra commands. User-facing output uses `fmt`. Each command loads config via `internal/config`, resolves the workspace, then delegates to the appropriate `internal/` package.
 - **internal/config** -- Typed config struct with Viper integration. Handles workspace resolution (explicit name > default_workspace > env vars).
 - **internal/grabber** -- Downloads emoji using the official `slack-go/slack` SDK (`emoji.list` API). Accepts a `SlackClient` interface for testability.
-- **internal/uploader** -- Uploads emoji via Slack's undocumented `emoji.add` multipart endpoint. Handles rate limiting with exponential backoff. Also contains SHA256 dedup logic and `FetchToken` for deriving `xoxc-*` tokens from session cookies.
+- **internal/uploader** -- Uploads emoji via Slack's undocumented `emoji.add` multipart endpoint. Handles rate limiting with exponential backoff. `Session` makes any Web API call the way the browser does: the `d` cookie plus the `xoxc-*` token read from the workspace page, read again (once) when Slack rejects it. Also contains SHA256 dedup logic.
 - **internal/state** -- JSON persistence for upload state (`emoji-state.json`) and conflicts (`emoji-conflicts.json`). Team-scoped directories under `~/.config/slack-emoji-tools/state/{team}/`. Atomic writes via temp file + rename.
 - **internal/walker** -- Recursively finds image files (.png, .gif, .jpg, .jpeg) and derives emoji names from filenames.
 
@@ -59,12 +62,13 @@ slack-emoji-tools/
 | List emoji | `emoji.list` (official SDK) | grab, list, dedup |
 | Download emoji | HTTP GET on emoji URL | grab, dedup |
 | Upload emoji | `{team}.slack.com/api/emoji.add` (undocumented) | upload, resolve |
-| Derive token | Fetch `{team}.slack.com`, extract `xoxc-*` | upload, resolve |
+| Derive token | Fetch `{team}.slack.com`, extract `xoxc-*` | upload, resolve, whoami |
+| Who am I | `{team}.slack.com/api/auth.test` (session) | whoami |
 
 ## Authentication
 
 - **Read operations** (grab, list): Bot token (`xoxb-*`) with `emoji:read` scope.
-- **Write operations** (upload, resolve): Browser cookie (`xoxd-*`) + team subdomain. The `xoxc-*` session token is derived automatically.
+- **Write operations** (upload, resolve) and **whoami**: Browser cookie (`xoxd-*`) + team subdomain. The `xoxc-*` session token is derived automatically.
 
 ## Config File Search Order
 

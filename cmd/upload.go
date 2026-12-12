@@ -59,12 +59,11 @@ func runUpload(cmd *cobra.Command, args []string) error {
 	if err != nil {
 		return err
 	}
-	cookie := config.StripCookiePrefix(ws.Cookie)
-	team := ws.Team
-
-	if cookie == "" || team == "" {
-		return fmt.Errorf("cookie and team are required — set them in config or via environment variables")
+	sess, err := cookieSession(ws)
+	if err != nil {
+		return err
 	}
+	team := ws.Team
 
 	stateDir, err := state.StateDir(team)
 	if err != nil {
@@ -94,14 +93,12 @@ func runUpload(cmd *cobra.Command, args []string) error {
 	}
 
 	fmt.Print("Fetching API token... ")
-	token, err := uploader.FetchToken(cookie, team)
-	if err != nil {
+	if _, err := sess.Token(false); err != nil {
 		return fmt.Errorf("fetching token: %w", err)
 	}
 	fmt.Println("ok")
 
-	client := uploader.NewClient(token, cookie, team, flagDelay)
-	client.Verbose = verbose
+	client := uploader.NewSessionClient(sess, flagDelay)
 
 	// Set up dedup support: fetch emoji list on first conflict if bot_token is available.
 	botToken := ws.BotToken
@@ -207,8 +204,8 @@ func runUpload(cmd *cobra.Command, args []string) error {
 				break
 			}
 
-			if result.Error == "not_authed" || result.Error == "invalid_auth" || result.Error == "token_revoked" {
-				return fmt.Errorf("authentication failed: %s — try 'slack-emoji-tools init --update-cookie' to refresh your cookie", result.Error)
+			if uploader.IsAuthError(result.Error) {
+				return authHint(result.Error)
 			}
 
 			fmt.Printf("error: %s (will retry on next run)\n", result.Error)
