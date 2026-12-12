@@ -17,7 +17,8 @@ slack-emoji-tools/
 │   └── whoami.go                   # Show who the cookie is logged in as
 ├── internal/
 │   ├── config/
-│   │   └── config.go               # Viper integration, typed config struct
+│   │   ├── config.go               # Viper integration, typed config struct
+│   │   └── save.go                 # Write a renewed cookie back, keeping the rest
 │   ├── grabber/
 │   │   ├── grabber.go              # Download logic, SlackClient interface
 │   │   └── grabber_test.go
@@ -68,7 +69,7 @@ slack-emoji-tools/
 ## Authentication
 
 - **Read operations** (grab, list): Bot token (`xoxb-*`) with `emoji:read` scope.
-- **Write operations** (upload, resolve) and **whoami**: Browser cookie (`xoxd-*`) + team subdomain. The `xoxc-*` session token is derived automatically.
+- **Write operations** (upload, resolve) and **whoami**: Browser cookie (`xoxd-*`) + team subdomain. The `xoxc-*` session token is derived automatically. When Slack sends a newer `d` cookie (`Set-Cookie`), the session switches to it and `cmd/session.go` writes it back to the config file it came from.
 
 ## Config File Search Order
 

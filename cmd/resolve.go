@@ -36,7 +36,7 @@ func runResolve(cmd *cobra.Command, args []string) error {
 	if err != nil {
 		return err
 	}
-	sess, err := cookieSession(ws)
+	sess, err := cookieSession(cfg, ws)
 	if err != nil {
 		return err
 	}

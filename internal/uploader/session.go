@@ -56,6 +56,10 @@ type Session struct {
 	HTTP    *http.Client
 	Verbose bool
 
+	// OnRenew is called with the new cookie when Slack hands back a newer
+	// `d` cookie, so the caller can keep it. The session uses it from then on.
+	OnRenew func(cookie string)
+
 	token string
 }
 
@@ -92,6 +96,7 @@ func (s *Session) Token(fresh bool) (string, error) {
 		return "", fmt.Errorf("request failed: %w", err)
 	}
 	defer func() { _ = resp.Body.Close() }()
+	s.renew(resp)
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return "", fmt.Errorf("read response: %w", err)
@@ -102,6 +107,24 @@ func (s *Session) Token(fresh bool) (string, error) {
 	}
 	s.token = string(match)
 	return s.token, nil
+}
+
+// renew switches to a newer `d` cookie if Slack sent one. Slack refreshes the
+// session this way, so keeping it makes a session last as long as it's used.
+func (s *Session) renew(resp *http.Response) {
+	for _, c := range resp.Cookies() {
+		if c.Name != "d" || c.Value == "" || c.Value == "deleted" || c.Value == s.Cookie {
+			continue
+		}
+		if c.MaxAge < 0 || (!c.Expires.IsZero() && c.Expires.Before(time.Now())) {
+			continue
+		}
+		s.Cookie = c.Value
+		slog.Debug("slack renewed the session cookie")
+		if s.OnRenew != nil {
+			s.OnRenew(c.Value)
+		}
+	}
 }
 
 // SetToken uses a token the caller already has instead of reading one.
@@ -186,6 +209,7 @@ func (s *Session) post(method, token string, fields map[string]string, file *Fil
 		return nil, fmt.Errorf("request failed: %w", err)
 	}
 	defer func() { _ = resp.Body.Close() }()
+	s.renew(resp)
 	raw, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return nil, fmt.Errorf("read response: %w", err)

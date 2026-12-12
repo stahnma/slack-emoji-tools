@@ -63,7 +63,9 @@ The API token (`xoxc-*`) is derived automatically from the cookie -- you don't n
 
 Check it with `slack-emoji-tools whoami`.
 
-> **Note:** Session cookies expire every 1-2 weeks. When you get authentication errors, refresh with:
+When Slack hands back a renewed cookie, `slack-emoji-tools` writes it back to your config file (only that value; comments and other settings are kept), so a session you keep using lasts longer. A cookie from `SLACK_COOKIE` can't be saved this way.
+
+> **Note:** Session cookies still expire, and signing out of that browser session ends it. When you get authentication errors, refresh with:
 > ```bash
 > slack-emoji-tools init --update-cookie
 > ```
@@ -213,7 +215,7 @@ slack-emoji-tools upload --workspace destination ./transfer/
 
 ## Notes
 
-- Session cookies expire periodically. If you get auth errors, run `slack-emoji-tools init --update-cookie`.
+- Session cookies expire periodically, and signing out of the browser session ends them. Renewed cookies are saved to the config file automatically. If you get auth errors, run `slack-emoji-tools init --update-cookie`.
 - Upload uses Slack's undocumented `emoji.add` endpoint (the same one the web UI uses). It works on free-tier workspaces.
 - Rate limits are handled automatically with exponential backoff (2s, 4s, 8s, ..., up to 60s).
 - Upload state is tracked per-workspace in `~/.config/slack-emoji-tools/state/{team}/`. Re-running upload is safe and idempotent.

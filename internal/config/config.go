@@ -76,6 +76,15 @@ func (c Config) ResolveWorkspace(name string) (WorkspaceConfig, error) {
 	}, nil
 }
 
+// WorkspaceName is the config-file name of the workspace ResolveWorkspace
+// picks for name, or "" when it comes from environment variables.
+func (c Config) WorkspaceName(name string) string {
+	if name != "" {
+		return name
+	}
+	return c.DefaultWorkspace
+}
+
 // StripCookiePrefix removes the leading "d=" prefix from a Slack cookie
 // value, if present.
 func StripCookiePrefix(cookie string) string {

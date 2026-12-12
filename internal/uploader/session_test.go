@@ -197,3 +197,61 @@ func TestSessionAuthTest_Failure(t *testing.T) {
 		t.Errorf("err = %v", err)
 	}
 }
+
+func TestSession_KeepsRenewedCookie(t *testing.T) {
+	var cookiesSeen []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		c, _ := r.Cookie("d")
+		cookiesSeen = append(cookiesSeen, c.Value)
+		if r.URL.Path == "/" {
+			http.SetCookie(w, &http.Cookie{Name: "d", Value: "xoxd-renewed", Path: "/", Domain: ".slack.com"})
+			_, _ = fmt.Fprint(w, `"api_token":"xoxc-1"`)
+			return
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{"ok": true})
+	}))
+	defer srv.Close()
+
+	s := newTestSession(srv.URL)
+	var renewed []string
+	s.OnRenew = func(c string) { renewed = append(renewed, c) }
+
+	if _, err := s.Call("auth.test", nil, nil); err != nil {
+		t.Fatal(err)
+	}
+	if s.Cookie != "xoxd-renewed" {
+		t.Errorf("cookie = %q", s.Cookie)
+	}
+	if len(renewed) != 1 || renewed[0] != "xoxd-renewed" {
+		t.Errorf("OnRenew got %v", renewed)
+	}
+	// The page was read with the old cookie; the API call used the new one.
+	if len(cookiesSeen) != 2 || cookiesSeen[0] != "xoxd-cookie" || cookiesSeen[1] != "xoxd-renewed" {
+		t.Errorf("cookies seen = %v", cookiesSeen)
+	}
+}
+
+func TestSession_IgnoresClearedOrSameCookie(t *testing.T) {
+	for _, header := range []string{
+		"d=xoxd-cookie; Path=/",
+		"d=; Path=/",
+		"d=deleted; Path=/",
+		"d=xoxd-x; Max-Age=0",
+		"d=xoxd-x; Expires=Thu, 01 Jan 1970 00:00:00 GMT",
+		"d-s=1700000000; Path=/",
+	} {
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Add("Set-Cookie", header)
+			_, _ = fmt.Fprint(w, `"api_token":"xoxc-1"`)
+		}))
+		s := newTestSession(srv.URL)
+		s.OnRenew = func(c string) { t.Errorf("%q: OnRenew(%q) called", header, c) }
+		if _, err := s.Token(false); err != nil {
+			t.Fatal(err)
+		}
+		if s.Cookie != "xoxd-cookie" {
+			t.Errorf("%q: cookie = %q", header, s.Cookie)
+		}
+		srv.Close()
+	}
+}
