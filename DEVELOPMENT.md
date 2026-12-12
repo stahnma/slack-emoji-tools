@@ -73,6 +73,8 @@ slack-emoji-tools/
 3. `~/.config/slack-emoji-tools/config.yaml` (XDG)
 4. `~/config.yaml` (home directory)
 
+Only files named exactly `config.yaml` are found; a `config.toml` or `config.json` in those directories (often another program's) is ignored.
+
 ## Running Tests
 
 ```bash

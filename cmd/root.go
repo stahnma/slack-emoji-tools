@@ -53,18 +53,8 @@ func init() {
 func initConfig() {
 	if cfgFile != "" {
 		viper.SetConfigFile(cfgFile)
-	} else {
-		// Search for config.yaml in XDG and current dir
-		viper.SetConfigName("config")
-		viper.SetConfigType("yaml")
-		viper.AddConfigPath(".")
-		if xdg, err := os.UserConfigDir(); err == nil {
-			viper.AddConfigPath(filepath.Join(xdg, "slack-emoji-tools"))
-		}
-		// Also search for dotfile in home directory
-		if home, err := os.UserHomeDir(); err == nil {
-			viper.AddConfigPath(home)
-		}
+	} else if path := findConfig(configDirs()); path != "" {
+		viper.SetConfigFile(path)
 	}
 
 	viper.SetEnvPrefix("")
@@ -72,9 +62,36 @@ func initConfig() {
 	_ = viper.BindEnv("slack_cookie", "SLACK_COOKIE")
 	_ = viper.BindEnv("slack_team", "SLACK_TEAM")
 
+	if viper.ConfigFileUsed() == "" {
+		return // no config file; environment variables only
+	}
 	if err := viper.ReadInConfig(); err != nil {
-		if _, ok := err.(viper.ConfigFileNotFoundError); !ok {
-			fmt.Fprintf(os.Stderr, "Warning: error reading config: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Warning: error reading config: %v\n", err)
+	}
+}
+
+// configDirs are the directories searched for config.yaml, in order: the
+// current directory, ~/.config/slack-emoji-tools, then the home directory.
+func configDirs() []string {
+	dirs := []string{"."}
+	if xdg, err := os.UserConfigDir(); err == nil {
+		dirs = append(dirs, filepath.Join(xdg, "slack-emoji-tools"))
+	}
+	if home, err := os.UserHomeDir(); err == nil {
+		dirs = append(dirs, home)
+	}
+	return dirs
+}
+
+// findConfig is the first config.yaml in dirs, or "". Only that exact name
+// counts: viper's own search also takes config.toml, config.json and so on,
+// which in the home directory are usually another program's.
+func findConfig(dirs []string) string {
+	for _, d := range dirs {
+		path := filepath.Join(d, "config.yaml")
+		if info, err := os.Stat(path); err == nil && info.Mode().IsRegular() {
+			return path
 		}
 	}
+	return ""
 }
