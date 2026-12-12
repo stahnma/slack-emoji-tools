@@ -7,7 +7,6 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/slack-go/slack"
 	"github.com/spf13/cobra"
 	"github.com/stahnma/slack-emoji-tools/internal/config"
 )
@@ -40,14 +39,14 @@ func runList(cmd *cobra.Command, args []string) error {
 		return err
 	}
 
-	if ws.BotToken == "" {
-		return fmt.Errorf("bot_token is required for the list command")
+	client, err := emojiLister(cfg, ws)
+	if err != nil {
+		return err
 	}
 
 	format, _ := cmd.Flags().GetString("format")
 	includeAliases, _ := cmd.Flags().GetBool("include-aliases")
 
-	client := slack.New(ws.BotToken)
 	emojis, err := client.GetEmoji()
 	if err != nil {
 		return fmt.Errorf("fetching emoji list: %w", err)

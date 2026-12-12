@@ -7,7 +7,6 @@ import (
 	"os/signal"
 	"path/filepath"
 
-	"github.com/slack-go/slack"
 	"github.com/spf13/cobra"
 	"github.com/stahnma/slack-emoji-tools/internal/config"
 	"github.com/stahnma/slack-emoji-tools/internal/grabber"
@@ -36,8 +35,9 @@ func runGrab(cmd *cobra.Command, args []string) error {
 		return err
 	}
 
-	if ws.BotToken == "" {
-		return fmt.Errorf("bot_token is required for the grab command")
+	client, err := emojiLister(cfg, ws)
+	if err != nil {
+		return err
 	}
 
 	// Resolve output directory: flag > config defaults > default path
@@ -61,7 +61,6 @@ func runGrab(cmd *cobra.Command, args []string) error {
 
 	skipAliases, _ := cmd.Flags().GetBool("skip-aliases")
 
-	client := slack.New(ws.BotToken)
 	g := grabber.NewGrabber(client)
 	g.OutputDir = outputDir
 	g.SkipAliases = skipAliases

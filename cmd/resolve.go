@@ -36,12 +36,11 @@ func runResolve(cmd *cobra.Command, args []string) error {
 	if err != nil {
 		return err
 	}
-	cookie := config.StripCookiePrefix(ws.Cookie)
-	team := ws.Team
-
-	if cookie == "" || team == "" {
-		return fmt.Errorf("cookie and team are required — set them in config or via environment variables")
+	sess, err := cookieSession(cfg, ws)
+	if err != nil {
+		return err
 	}
+	team := ws.Team
 
 	stateDir, err := state.StateDir(team)
 	if err != nil {
@@ -63,14 +62,12 @@ func runResolve(cmd *cobra.Command, args []string) error {
 	}
 
 	fmt.Print("Fetching API token... ")
-	token, err := uploader.FetchToken(cookie, team)
-	if err != nil {
+	if _, err := sess.Token(false); err != nil {
 		return fmt.Errorf("fetching token: %w", err)
 	}
 	fmt.Println("ok")
 
-	client := uploader.NewClient(token, cookie, team, 1*time.Second)
-	client.Verbose = verbose
+	client := uploader.NewSessionClient(sess, 1*time.Second)
 	reader := bufio.NewReader(os.Stdin)
 	resolved := 0
 
