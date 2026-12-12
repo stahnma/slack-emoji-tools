@@ -94,7 +94,7 @@ Multiple workspaces are supported. Switch between them with `--workspace`:
 slack-emoji-tools list --workspace othercompany
 ```
 
-Credentials can also be set via environment variables for quick, single-workspace usage:
+Credentials can also be set via environment variables for quick, single-workspace usage, with no config file:
 
 ```bash
 export SLACK_TOKEN="xoxb-..."
@@ -102,7 +102,17 @@ export SLACK_COOKIE="xoxd-..."
 export SLACK_TEAM="mycompany"
 ```
 
-Precedence: flags > environment variables > config file > defaults.
+### Which workspace is used
+
+1. `--workspace NAME`: that workspace from the config file.
+2. Otherwise `default_workspace` from the config file.
+3. Otherwise the environment variables above.
+
+The environment variables are a fallback, not an override: when the config file names a workspace, they're ignored.
+
+### Where the config file is found
+
+`--config PATH` if given; otherwise the first file named exactly `config.yaml` in the current directory, `~/.config/slack-emoji-tools/`, then your home directory. Other names such as `config.toml` are ignored.
 
 ## Commands
 
