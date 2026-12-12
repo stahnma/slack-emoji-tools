@@ -195,6 +195,9 @@ slack-emoji-tools resolve ./emoji/
 # Add one emoji from a PNG, GIF or JPEG
 slack-emoji-tools add partyparrot ./parrot.gif
 
+# ...or straight from a URL
+slack-emoji-tools add shakes-fist https://slackmojis.com/emojis/9947-shaking-fist-dark-mode/download
+
 # Another name for an existing emoji (custom or standard)
 slack-emoji-tools alias yes +1
 
