@@ -10,8 +10,13 @@ var whoamiCmd = &cobra.Command{
 	Use:     "whoami",
 	Aliases: []string{"check"},
 	Short:   "Show which account the browser cookie is logged in as",
-	Args:    cobra.NoArgs,
-	RunE:    runWhoami,
+	GroupID: groupSetup,
+	Long: `Show which account and workspace the browser cookie is logged in as.
+Use it to check a cookie before a long upload, or to see whether it expired.`,
+	Example: `  slack-emoji-tools whoami
+  slack-emoji-tools check --workspace othercompany`,
+	Args: cobra.NoArgs,
+	RunE: runWhoami,
 }
 
 func init() {

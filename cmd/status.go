@@ -10,10 +10,15 @@ import (
 )
 
 var statusCmd = &cobra.Command{
-	Use:   "status <directory>",
-	Short: "Show upload progress for a workspace",
-	Args:  cobra.ExactArgs(1),
-	RunE:  runStatus,
+	Use:     "status <directory>",
+	Short:   "Show upload progress for a workspace",
+	GroupID: groupBulk,
+	Long: `Show how many files in <directory> have been uploaded to the workspace,
+how many hit name conflicts, and how many are left, from the state that
+"upload" keeps. Nothing is sent to Slack.`,
+	Example: `  slack-emoji-tools status ./emoji/`,
+	Args:    cobra.ExactArgs(1),
+	RunE:    runStatus,
 }
 
 func init() {

@@ -13,9 +13,20 @@ import (
 )
 
 var grabCmd = &cobra.Command{
-	Use:   "grab",
-	Short: "Download all custom emoji from a Slack workspace",
-	RunE:  runGrab,
+	Use:     "grab",
+	Short:   "Download all custom emoji from a Slack workspace",
+	GroupID: groupWorkspace,
+	Long: `Download every custom emoji image to a directory, named <emoji>.<ext>.
+Files that are already there are skipped, so it's safe to run again.
+
+The directory is --output, else defaults.output_dir from the config file,
+else ~/.config/slack-emoji-tools/emojis/<team>/.
+
+Uses the bot token if one is configured, otherwise the browser cookie.`,
+	Example: `  slack-emoji-tools grab
+  slack-emoji-tools grab --output ./backup --skip-aliases=false`,
+	Args: cobra.NoArgs,
+	RunE: runGrab,
 }
 
 func init() {
