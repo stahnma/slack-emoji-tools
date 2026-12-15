@@ -25,13 +25,13 @@
       "description": "Tool to control the generation of non-source files from sources",
       "install_id": "gnumake",
       "license": "GPL-3.0-or-later",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=e713fda5ec9fad59317d86214b1ee646a11896ea",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=a349d4b3ce421fa2a68b233bf13609665ebf0884",
       "name": "gnumake-4.4.1",
       "pname": "gnumake",
-      "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
-      "rev_count": 1132319,
-      "rev_date": "2026-11-29T00:24:59Z",
-      "scrape_date": "2026-11-30T05:52:02.218055Z",
+      "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+      "rev_count": 1139489,
+      "rev_date": "2026-12-09T18:26:48Z",
+      "scrape_date": "2026-12-12T05:50:39.291470Z",
       "stabilities": [
         "unstable"
       ],
@@ -58,13 +58,13 @@
       "description": "Tool to control the generation of non-source files from sources",
       "install_id": "gnumake",
       "license": "GPL-3.0-or-later",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=e713fda5ec9fad59317d86214b1ee646a11896ea",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=a349d4b3ce421fa2a68b233bf13609665ebf0884",
       "name": "gnumake-4.4.1",
       "pname": "gnumake",
-      "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
-      "rev_count": 1132319,
-      "rev_date": "2026-11-29T00:24:59Z",
-      "scrape_date": "2026-11-30T06:21:12.233109Z",
+      "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+      "rev_count": 1139489,
+      "rev_date": "2026-12-09T18:26:48Z",
+      "scrape_date": "2026-12-12T06:18:08.686869Z",
       "stabilities": [
         "unstable"
       ],
@@ -92,13 +92,13 @@
       "description": "Tool to control the generation of non-source files from sources",
       "install_id": "gnumake",
       "license": "GPL-3.0-or-later",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=e713fda5ec9fad59317d86214b1ee646a11896ea",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=a349d4b3ce421fa2a68b233bf13609665ebf0884",
       "name": "gnumake-4.4.1",
       "pname": "gnumake",
-      "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
-      "rev_count": 1132319,
-      "rev_date": "2026-11-29T00:24:59Z",
-      "scrape_date": "2026-11-30T06:54:37.684131Z",
+      "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+      "rev_count": 1139489,
+      "rev_date": "2026-12-09T18:26:48Z",
+      "scrape_date": "2026-12-12T06:48:24.057588Z",
       "stabilities": [
         "unstable"
       ],
@@ -126,13 +126,13 @@
       "description": "Go Programming language",
       "install_id": "go",
       "license": "BSD-3-Clause",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=e713fda5ec9fad59317d86214b1ee646a11896ea",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=a349d4b3ce421fa2a68b233bf13609665ebf0884",
       "name": "go-1.27.4",
       "pname": "go",
-      "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
-      "rev_count": 1132319,
-      "rev_date": "2026-11-29T00:24:59Z",
-      "scrape_date": "2026-11-30T05:52:02.218154Z",
+      "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+      "rev_count": 1139489,
+      "rev_date": "2026-12-09T18:26:48Z",
+      "scrape_date": "2026-12-12T05:50:39.296242Z",
       "stabilities": [
         "unstable"
       ],
@@ -155,13 +155,13 @@
       "description": "Go Programming language",
       "install_id": "go",
       "license": "BSD-3-Clause",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=e713fda5ec9fad59317d86214b1ee646a11896ea",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=a349d4b3ce421fa2a68b233bf13609665ebf0884",
       "name": "go-1.27.4",
       "pname": "go",
-      "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
-      "rev_count": 1132319,
-      "rev_date": "2026-11-29T00:24:59Z",
-      "scrape_date": "2026-11-30T06:21:12.233234Z",
+      "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+      "rev_count": 1139489,
+      "rev_date": "2026-12-09T18:26:48Z",
+      "scrape_date": "2026-12-12T06:18:08.686998Z",
       "stabilities": [
         "unstable"
       ],
@@ -184,13 +184,13 @@
       "description": "Go Programming language",
       "install_id": "go",
       "license": "BSD-3-Clause",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=e713fda5ec9fad59317d86214b1ee646a11896ea",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=a349d4b3ce421fa2a68b233bf13609665ebf0884",
       "name": "go-1.27.4",
       "pname": "go",
-      "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
-      "rev_count": 1132319,
-      "rev_date": "2026-11-29T00:24:59Z",
-      "scrape_date": "2026-11-30T06:54:37.684260Z",
+      "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+      "rev_count": 1139489,
+      "rev_date": "2026-12-09T18:26:48Z",
+      "scrape_date": "2026-12-12T06:48:24.057720Z",
       "stabilities": [
         "unstable"
       ],
@@ -209,27 +209,27 @@
     {
       "attr_path": "golangci-lint",
       "broken": false,
-      "derivation": "/nix/store/ppa91j64b8zyjgjym3c620pwydl6zxqx-golangci-lint-2.15.0.drv",
+      "derivation": "/nix/store/s9196ps3k3i6py5j50hzwzxmnjny0dq4-golangci-lint-2.16.0.drv",
       "description": "Fast linters Runner for Go",
       "install_id": "golangci-lint",
       "license": "GPL-3.0-or-later",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=e713fda5ec9fad59317d86214b1ee646a11896ea",
-      "name": "golangci-lint-2.15.0",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=a349d4b3ce421fa2a68b233bf13609665ebf0884",
+      "name": "golangci-lint-2.16.0",
       "pname": "golangci-lint",
-      "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
-      "rev_count": 1132319,
-      "rev_date": "2026-11-29T00:24:59Z",
-      "scrape_date": "2026-11-30T05:52:02.218852Z",
+      "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+      "rev_count": 1139489,
+      "rev_date": "2026-12-09T18:26:48Z",
+      "scrape_date": "2026-12-12T05:50:39.296972Z",
       "stabilities": [
         "unstable"
       ],
       "unfree": false,
-      "version": "2.15.0",
+      "version": "2.16.0",
       "outputs_to_install": [
         "out"
       ],
       "outputs": {
-        "out": "/nix/store/1kwgryilqhzwky8iw74cw6y3hi75xhd8-golangci-lint-2.15.0"
+        "out": "/nix/store/g5221kzp0qa4k0m3vbn1r95r7y008nak-golangci-lint-2.16.0"
       },
       "system": "aarch64-darwin",
       "group": "toplevel",
@@ -238,27 +238,27 @@
     {
       "attr_path": "golangci-lint",
       "broken": false,
-      "derivation": "/nix/store/xhg5x6zcmhdsiixzlxbb51hrb0ix320j-golangci-lint-2.15.0.drv",
+      "derivation": "/nix/store/sav87rkj96v8jfz19v7mar9k26i5ywk6-golangci-lint-2.16.0.drv",
       "description": "Fast linters Runner for Go",
       "install_id": "golangci-lint",
       "license": "GPL-3.0-or-later",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=e713fda5ec9fad59317d86214b1ee646a11896ea",
-      "name": "golangci-lint-2.15.0",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=a349d4b3ce421fa2a68b233bf13609665ebf0884",
+      "name": "golangci-lint-2.16.0",
       "pname": "golangci-lint",
-      "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
-      "rev_count": 1132319,
-      "rev_date": "2026-11-29T00:24:59Z",
-      "scrape_date": "2026-11-30T06:21:12.234134Z",
+      "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+      "rev_count": 1139489,
+      "rev_date": "2026-12-09T18:26:48Z",
+      "scrape_date": "2026-12-12T06:18:08.687849Z",
       "stabilities": [
         "unstable"
       ],
       "unfree": false,
-      "version": "2.15.0",
+      "version": "2.16.0",
       "outputs_to_install": [
         "out"
       ],
       "outputs": {
-        "out": "/nix/store/35ibh3w3frjg2r6pjbp7p0z8kz9y7z8j-golangci-lint-2.15.0"
+        "out": "/nix/store/sa3kp8b6j1xykc9hz9ipn2qsixhl6g1h-golangci-lint-2.16.0"
       },
       "system": "aarch64-linux",
       "group": "toplevel",
@@ -267,27 +267,27 @@
     {
       "attr_path": "golangci-lint",
       "broken": false,
-      "derivation": "/nix/store/f3s2hzkd939q12118q0k4bh3xazf8fqk-golangci-lint-2.15.0.drv",
+      "derivation": "/nix/store/4cgwbns0h2vpivfpjvjacqhhmr8d2y05-golangci-lint-2.16.0.drv",
       "description": "Fast linters Runner for Go",
       "install_id": "golangci-lint",
       "license": "GPL-3.0-or-later",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=e713fda5ec9fad59317d86214b1ee646a11896ea",
-      "name": "golangci-lint-2.15.0",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=a349d4b3ce421fa2a68b233bf13609665ebf0884",
+      "name": "golangci-lint-2.16.0",
       "pname": "golangci-lint",
-      "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
-      "rev_count": 1132319,
-      "rev_date": "2026-11-29T00:24:59Z",
-      "scrape_date": "2026-11-30T06:54:37.685177Z",
+      "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+      "rev_count": 1139489,
+      "rev_date": "2026-12-09T18:26:48Z",
+      "scrape_date": "2026-12-12T06:48:24.058562Z",
       "stabilities": [
         "unstable"
       ],
       "unfree": false,
-      "version": "2.15.0",
+      "version": "2.16.0",
       "outputs_to_install": [
         "out"
       ],
       "outputs": {
-        "out": "/nix/store/3p6asfx18dd1s4kzc0apj0y862dy3shz-golangci-lint-2.15.0"
+        "out": "/nix/store/ivhlwbv3nkphpfq2bs7z7dqsnkia0ziy-golangci-lint-2.16.0"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
