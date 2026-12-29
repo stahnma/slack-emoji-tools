@@ -21,19 +21,18 @@
     {
       "attr_path": "gnumake",
       "broken": false,
-      "derivation": "/nix/store/szi4py1h5z9qla57pvpk7bss1ni8py8c-gnumake-4.4.1.drv",
+      "derivation": "/nix/store/645qvcxxwjvdxkpyjz45v8brb3xh71w0-gnumake-4.4.1.drv",
       "description": "Tool to control the generation of non-source files from sources",
       "install_id": "gnumake",
       "license": "GPL-3.0-or-later",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=08188e72276848880a783b2a36619fe3766f3173",
       "name": "gnumake-4.4.1",
       "pname": "gnumake",
-      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-      "rev_count": 1143916,
-      "rev_date": "2026-12-16T22:32:21Z",
-      "scrape_date": "2026-12-18T05:53:25.672481Z",
+      "rev": "08188e72276848880a783b2a36619fe3766f3173",
+      "rev_count": 1152056,
+      "rev_date": "2026-12-26T07:53:29Z",
+      "scrape_date": "2026-12-28T05:48:59.386074Z",
       "stabilities": [
-        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -43,10 +42,10 @@
         "out"
       ],
       "outputs": {
-        "doc": "/nix/store/7qfzjbxrfx1nr4dn86n36v75hqdd8729-gnumake-4.4.1-doc",
-        "info": "/nix/store/aph4niz64yyz3g6hsgrpi5n9pwn2wpqq-gnumake-4.4.1-info",
-        "man": "/nix/store/yi859frag0iv13rvscx3h70z3r4gfn1p-gnumake-4.4.1-man",
-        "out": "/nix/store/2d65xz6c914dvkgdh69ji8ycnfcl3lgs-gnumake-4.4.1"
+        "doc": "/nix/store/y4j2g3g7payq3xyvazcfa6s0ddzqcg7c-gnumake-4.4.1-doc",
+        "info": "/nix/store/kb9yv3bdmsv5p5q91xgnydjwiy0h358k-gnumake-4.4.1-info",
+        "man": "/nix/store/7mhiwcmw2c2gqg70zkhjf2k693axbnnh-gnumake-4.4.1-man",
+        "out": "/nix/store/sa8ym5dn6ghkwlsiyic6wxy4yf332jgn-gnumake-4.4.1"
       },
       "system": "aarch64-darwin",
       "group": "toplevel",
@@ -55,19 +54,18 @@
     {
       "attr_path": "gnumake",
       "broken": false,
-      "derivation": "/nix/store/32kxvcqjf7cycnb0xkqimynbhb5hkx47-gnumake-4.4.1.drv",
+      "derivation": "/nix/store/90rxvwxrgx8mxdibqf14f7qvr4hw1l94-gnumake-4.4.1.drv",
       "description": "Tool to control the generation of non-source files from sources",
       "install_id": "gnumake",
       "license": "GPL-3.0-or-later",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=08188e72276848880a783b2a36619fe3766f3173",
       "name": "gnumake-4.4.1",
       "pname": "gnumake",
-      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-      "rev_count": 1143916,
-      "rev_date": "2026-12-16T22:32:21Z",
-      "scrape_date": "2026-12-18T06:23:53.837188Z",
+      "rev": "08188e72276848880a783b2a36619fe3766f3173",
+      "rev_count": 1152056,
+      "rev_date": "2026-12-26T07:53:29Z",
+      "scrape_date": "2026-12-28T06:13:36.004639Z",
       "stabilities": [
-        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -77,11 +75,11 @@
         "out"
       ],
       "outputs": {
-        "debug": "/nix/store/glsi00mcy63i1q4mpsm6jxyld85xmjkq-gnumake-4.4.1-debug",
-        "doc": "/nix/store/55kxkspf56bmnyjn595wqcpyb7983njb-gnumake-4.4.1-doc",
-        "info": "/nix/store/kkzcand0fvzgb8krhp9dhai5959kxfzv-gnumake-4.4.1-info",
-        "man": "/nix/store/znni7fs6bivrn6yf2hqgrgd5sqw9minq-gnumake-4.4.1-man",
-        "out": "/nix/store/5wwna908xhgslsgaccfpq3mlhgq1m9ws-gnumake-4.4.1"
+        "debug": "/nix/store/n6r4xgsx3wbz9bpg5zbfqbzkkf55q8wb-gnumake-4.4.1-debug",
+        "doc": "/nix/store/3b9qxbndazxjm77zlv9m13rnc950hdsb-gnumake-4.4.1-doc",
+        "info": "/nix/store/0hpywldbjkl0ppwpqphyfb3jc9xy1f6a-gnumake-4.4.1-info",
+        "man": "/nix/store/32hfr309mq0ym8r9va4l6dj0v9ckcq65-gnumake-4.4.1-man",
+        "out": "/nix/store/0n35mxb1jq7j8a1y8r3xwvqdiy7xiyfb-gnumake-4.4.1"
       },
       "system": "aarch64-linux",
       "group": "toplevel",
@@ -90,19 +88,18 @@
     {
       "attr_path": "gnumake",
       "broken": false,
-      "derivation": "/nix/store/2d6nq1nqxmgx4cvbdcxy2kpljnsscyr3-gnumake-4.4.1.drv",
+      "derivation": "/nix/store/20qiaibpg0z9rfikkhy4czsk1j8sbqd7-gnumake-4.4.1.drv",
       "description": "Tool to control the generation of non-source files from sources",
       "install_id": "gnumake",
       "license": "GPL-3.0-or-later",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=08188e72276848880a783b2a36619fe3766f3173",
       "name": "gnumake-4.4.1",
       "pname": "gnumake",
-      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-      "rev_count": 1143916,
-      "rev_date": "2026-12-16T22:32:21Z",
-      "scrape_date": "2026-12-18T06:57:00.594464Z",
+      "rev": "08188e72276848880a783b2a36619fe3766f3173",
+      "rev_count": 1152056,
+      "rev_date": "2026-12-26T07:53:29Z",
+      "scrape_date": "2026-12-28T06:40:30.826763Z",
       "stabilities": [
-        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -112,11 +109,11 @@
         "out"
       ],
       "outputs": {
-        "debug": "/nix/store/h044azz6bsh1ccbih8ly05ns9mv21hwg-gnumake-4.4.1-debug",
-        "doc": "/nix/store/frmnv6phxfvg6qb3zhcq0pz8hnnzdzlz-gnumake-4.4.1-doc",
-        "info": "/nix/store/a8l2d0zasll562ah1f6abk3v0bwl42hq-gnumake-4.4.1-info",
-        "man": "/nix/store/a5iy13zjjkyjrjc9d3g78ac2zalsqyfn-gnumake-4.4.1-man",
-        "out": "/nix/store/bzxfmabghc2vxzilkk9qwhd609l2vn4y-gnumake-4.4.1"
+        "debug": "/nix/store/hwnay4n7hywa509ahai490b85mwm4bzy-gnumake-4.4.1-debug",
+        "doc": "/nix/store/5nbs5s8rp6ff8vxlxmljdn57kfr06nvn-gnumake-4.4.1-doc",
+        "info": "/nix/store/h7v4vsc9a6waclrihaqv36s6fcqnxxq5-gnumake-4.4.1-info",
+        "man": "/nix/store/j2crn7yxdi1dfwvvsf03z6xs5m8vxn75-gnumake-4.4.1-man",
+        "out": "/nix/store/k2a7gww6i1lw3fxa83bmldmg7v296r3k-gnumake-4.4.1"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
@@ -125,29 +122,27 @@
     {
       "attr_path": "go",
       "broken": false,
-      "derivation": "/nix/store/y5jsik1ldhgk4i2ixdjidx2ivz24wpcd-go-1.27.4.drv",
+      "derivation": "/nix/store/nmpdpybc3kp54y2d994mzccd9cjqasv1-go-1.27.5.drv",
       "description": "Go Programming language",
       "install_id": "go",
       "license": "BSD-3-Clause",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-      "name": "go-1.27.4",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=08188e72276848880a783b2a36619fe3766f3173",
+      "name": "go-1.27.5",
       "pname": "go",
-      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-      "rev_count": 1143916,
-      "rev_date": "2026-12-16T22:32:21Z",
-      "scrape_date": "2026-12-18T05:53:25.672585Z",
+      "rev": "08188e72276848880a783b2a36619fe3766f3173",
+      "rev_count": 1152056,
+      "rev_date": "2026-12-26T07:53:29Z",
+      "scrape_date": "2026-12-28T05:48:59.386174Z",
       "stabilities": [
-        "staging",
         "unstable"
       ],
       "unfree": false,
-      "version": "1.27.4",
+      "version": "1.27.5",
       "outputs_to_install": [
-        "out",
         "out"
       ],
       "outputs": {
-        "out": "/nix/store/kv03fz2kv2wg3g3829mqrihds313qysg-go-1.27.4"
+        "out": "/nix/store/w5sypmzc5qqyhrrj5gil50vvmcay7i04-go-1.27.5"
       },
       "system": "aarch64-darwin",
       "group": "toplevel",
@@ -156,28 +151,27 @@
     {
       "attr_path": "go",
       "broken": false,
-      "derivation": "/nix/store/d27z3cwwbqrzsi0slmdkg26c0nvsfp5z-go-1.27.4.drv",
+      "derivation": "/nix/store/4g4gck4s46vmzphyh7vng9wqbnxivaf3-go-1.27.5.drv",
       "description": "Go Programming language",
       "install_id": "go",
       "license": "BSD-3-Clause",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-      "name": "go-1.27.4",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=08188e72276848880a783b2a36619fe3766f3173",
+      "name": "go-1.27.5",
       "pname": "go",
-      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-      "rev_count": 1143916,
-      "rev_date": "2026-12-16T22:32:21Z",
-      "scrape_date": "2026-12-18T06:23:53.837322Z",
+      "rev": "08188e72276848880a783b2a36619fe3766f3173",
+      "rev_count": 1152056,
+      "rev_date": "2026-12-26T07:53:29Z",
+      "scrape_date": "2026-12-28T06:13:36.004767Z",
       "stabilities": [
-        "staging",
         "unstable"
       ],
       "unfree": false,
-      "version": "1.27.4",
+      "version": "1.27.5",
       "outputs_to_install": [
         "out"
       ],
       "outputs": {
-        "out": "/nix/store/cq4aapfqc2accv4q3s3y0cpx9bkn09as-go-1.27.4"
+        "out": "/nix/store/ksi9adcwxrmrqcpspdy1qs8z1ax8zm56-go-1.27.5"
       },
       "system": "aarch64-linux",
       "group": "toplevel",
@@ -186,28 +180,27 @@
     {
       "attr_path": "go",
       "broken": false,
-      "derivation": "/nix/store/6cnv784mpl2d32bmyddw9x115hnbbxsd-go-1.27.4.drv",
+      "derivation": "/nix/store/2l2xfmzbdi3a3x83gip4d9hcn932gqg0-go-1.27.5.drv",
       "description": "Go Programming language",
       "install_id": "go",
       "license": "BSD-3-Clause",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-      "name": "go-1.27.4",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=08188e72276848880a783b2a36619fe3766f3173",
+      "name": "go-1.27.5",
       "pname": "go",
-      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-      "rev_count": 1143916,
-      "rev_date": "2026-12-16T22:32:21Z",
-      "scrape_date": "2026-12-18T06:57:00.594598Z",
+      "rev": "08188e72276848880a783b2a36619fe3766f3173",
+      "rev_count": 1152056,
+      "rev_date": "2026-12-26T07:53:29Z",
+      "scrape_date": "2026-12-28T06:40:30.826889Z",
       "stabilities": [
-        "staging",
         "unstable"
       ],
       "unfree": false,
-      "version": "1.27.4",
+      "version": "1.27.5",
       "outputs_to_install": [
         "out"
       ],
       "outputs": {
-        "out": "/nix/store/92zssd8lndv5r3p3yils8iyl19wy51vy-go-1.27.4"
+        "out": "/nix/store/b68ap3lrflsjwqshb0y3g7i64a2mi8rp-go-1.27.5"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
@@ -216,19 +209,18 @@
     {
       "attr_path": "golangci-lint",
       "broken": false,
-      "derivation": "/nix/store/vnqd8ggmssqg4a7inckf8np7kpcspmgf-golangci-lint-2.16.0.drv",
+      "derivation": "/nix/store/r4vwksfz63a98pswnsbq6r5vn63yasv6-golangci-lint-2.16.0.drv",
       "description": "Fast linters Runner for Go",
       "install_id": "golangci-lint",
       "license": "GPL-3.0-or-later",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=08188e72276848880a783b2a36619fe3766f3173",
       "name": "golangci-lint-2.16.0",
       "pname": "golangci-lint",
-      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-      "rev_count": 1143916,
-      "rev_date": "2026-12-16T22:32:21Z",
-      "scrape_date": "2026-12-18T05:53:25.692662Z",
+      "rev": "08188e72276848880a783b2a36619fe3766f3173",
+      "rev_count": 1152056,
+      "rev_date": "2026-12-26T07:53:29Z",
+      "scrape_date": "2026-12-28T05:48:59.386898Z",
       "stabilities": [
-        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -237,7 +229,7 @@
         "out"
       ],
       "outputs": {
-        "out": "/nix/store/rp1wls0lr5b9fdrzd62ra6naqgxdm4pz-golangci-lint-2.16.0"
+        "out": "/nix/store/sy5kd5pmjl6ziif6qqy6n1dy5p41if5z-golangci-lint-2.16.0"
       },
       "system": "aarch64-darwin",
       "group": "toplevel",
@@ -246,19 +238,18 @@
     {
       "attr_path": "golangci-lint",
       "broken": false,
-      "derivation": "/nix/store/m8fxdjhakbxshh2qhy11lby94p37z0y0-golangci-lint-2.16.0.drv",
+      "derivation": "/nix/store/pwz9wjpyfza5d21rd7v070qx8hmsk4y6-golangci-lint-2.16.0.drv",
       "description": "Fast linters Runner for Go",
       "install_id": "golangci-lint",
       "license": "GPL-3.0-or-later",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=08188e72276848880a783b2a36619fe3766f3173",
       "name": "golangci-lint-2.16.0",
       "pname": "golangci-lint",
-      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-      "rev_count": 1143916,
-      "rev_date": "2026-12-16T22:32:21Z",
-      "scrape_date": "2026-12-18T06:23:53.838219Z",
+      "rev": "08188e72276848880a783b2a36619fe3766f3173",
+      "rev_count": 1152056,
+      "rev_date": "2026-12-26T07:53:29Z",
+      "scrape_date": "2026-12-28T06:13:36.005627Z",
       "stabilities": [
-        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -267,7 +258,7 @@
         "out"
       ],
       "outputs": {
-        "out": "/nix/store/rcm3xd3ind2phfqp86waghgcx7gw2h5d-golangci-lint-2.16.0"
+        "out": "/nix/store/pfryz2abj1f5y2i1rmb3bdx41b3010gm-golangci-lint-2.16.0"
       },
       "system": "aarch64-linux",
       "group": "toplevel",
@@ -276,19 +267,18 @@
     {
       "attr_path": "golangci-lint",
       "broken": false,
-      "derivation": "/nix/store/w00ijbayzyrnbm13x0v9g8cdqkzh8d06-golangci-lint-2.16.0.drv",
+      "derivation": "/nix/store/fw90rbv01x354q4bl8jzcdcaz6aydx8v-golangci-lint-2.16.0.drv",
       "description": "Fast linters Runner for Go",
       "install_id": "golangci-lint",
       "license": "GPL-3.0-or-later",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=08188e72276848880a783b2a36619fe3766f3173",
       "name": "golangci-lint-2.16.0",
       "pname": "golangci-lint",
-      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-      "rev_count": 1143916,
-      "rev_date": "2026-12-16T22:32:21Z",
-      "scrape_date": "2026-12-18T06:57:00.595504Z",
+      "rev": "08188e72276848880a783b2a36619fe3766f3173",
+      "rev_count": 1152056,
+      "rev_date": "2026-12-26T07:53:29Z",
+      "scrape_date": "2026-12-28T06:40:30.827803Z",
       "stabilities": [
-        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -297,7 +287,7 @@
         "out"
       ],
       "outputs": {
-        "out": "/nix/store/0vp1j78hawfry2iyk3yxwa8ind1gg39a-golangci-lint-2.16.0"
+        "out": "/nix/store/svd08syzb5bgjjba8grbf15zzx9l2j14-golangci-lint-2.16.0"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
